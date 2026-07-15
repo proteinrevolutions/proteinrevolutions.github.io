@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Protein  revolutions — Secure Systems, Modern Tech</title>
+<style>
+  :root{
+    --bg: #0b0f14;
+    --panel: #0f141a;
+    --text: #e6edf3;
+    --dim: #9aa6b2;
+    --accent: #76ff7a;
+    --error: #ff6b6b;
+    --caret: #76ff7a;
+    --link: #7aa2f7;
+    --shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  [data-theme="light"]{
+    --bg:#f7f8fa; --panel:#ffffff; --text:#0f1720; --dim:#5f6b76;
+    --accent:#1db954; --error:#d64545; --caret:#1db954; --link:#1f6feb;
+    --shadow: 0 20px 60px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background: radial-gradient(1200px 800px at 10% 10%, #0ea5ff 0%, var(--bg) 60%) no-repeat;
+    font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--text);
+    display:grid; place-items:center; padding:18px;
+  }
+  .banner-logo {
+  display: flex;
+  justify-content: center; /* center horizontally */
+  margin-bottom: 8px;     /* spacing below logo */
+}
+
+.banner-logo img {
+  height: 60px;   /* adjust as needed */
+  width: auto;
+  border-radius: 8px; /* optional rounded corners */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4); /* optional shadow */
+}
+  .frame{
+    width:min(980px, 100%);
+    border:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(180deg,var(--panel),color-mix(in srgb, var(--panel) 90%, black 10%));
+    border-radius:18px; box-shadow:var(--shadow); overflow:hidden;
+  }
+  .titlebar{
+    display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.05));
+  }
+  .dots{display:flex; gap:8px; margin-right:8px}
+  .dot{width:12px; height:12px; border-radius:50%}
+  .dot.red{background:#ff5f56} .dot.yellow{background:#ffbd2e} .dot.green{background:#27c93f}
+  .title{
+    font-size:12px; letter-spacing:.4px; color:var(--dim); user-select:none;
+  }
+  .terminal{
+    padding:18px; min-height:60vh; max-height:70vh; overflow:auto; line-height:1.6;
+  }
+  .line{white-space:pre-wrap; word-break:break-word}
+  .line.dim{color:var(--dim)}
+  .prompt{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+  .path{color:var(--accent)}
+  .input{
+    flex:1; min-width:160px; caret-color:var(--caret); outline:none; border:none; background:transparent; color:var(--text);
+    font:inherit; padding:0; margin:0;
+  }
+  .caret{
+    display:inline-block; width:9px; height:1.2em; transform:translateY(2px);
+    background:var(--caret); margin-left:2px; animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+  .badge{
+    display:inline-block; padding:.1rem .5rem; border:1px solid rgba(255,255,255,.12); border-radius:999px;
+    color:var(--dim); font-size:.75rem; margin-left:auto;
+  }
+  a{color:var(--link); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .footer{
+    display:flex; gap:10px; padding:8px 14px; border-top:1px solid rgba(255,255,255,.08); color:var(--dim);
+    font-size:12px; align-items:center; justify-content:space-between;
+  }
+  .hint{opacity:.8}
+  .kbd{
+    padding:.05rem .4rem; border:1px solid rgba(255,255,255,.18); border-bottom-width:2px;
+    border-radius:6px; font-size:11px; color:var(--dim)
+  }
+  /* scrollbar */
+  .terminal::-webkit-scrollbar{height:10px;width:10px}
+  .terminal::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08); border-radius:10px}
+  .terminal::-webkit-scrollbar-track{background:transparent}
+  /* mobile tweaks */
+  @media (max-width:600px){
+    .terminal{min-height:60vh; max-height:65vh}
+    .title{display:none}
+    .badge{display:none}
+  }
+</style>
+</head>
+<body>
+ <div class="container loading">
+  <div class="brand" style="position: fixed; top: 20px; left: 20px; z-index: 1000;">
+    <img id="logoImg" src="logo.png" alt="Logo" style="height:50px; width:auto; border-radius:6px;" />
+  </div>
+</div>
+  <div class="frame" role="application" aria-label="Web terminal">
+    <div class="titlebar">
+      <div class="dots">
+         <span class="dot red" aria-hidden="true" onclick="exitApp()"></span>
+        <span class="dot yellow" aria-hidden="true"></span>
+        <span class="dot green" aria-hidden="true"></span>
+      </div>
+      <div class="title">terminal — ~/site</div>
+      <span class="badge" id="theme-badge">theme: dark</span>
+    </div>
+
+    <div id="term" class="terminal" tabindex="0" aria-live="polite" aria-atomic="false">
+      <div class="line dim" id="banner">
+        <div class="banner-logo">
+        </div>
+    <pre id="banner-text"></pre>
+      </div>
+      <div class="line dim">Type <span class="kbd">help</span> to get started. Press <span class="kbd">↑</span>/<span class="kbd">↓</span> for history, <span class="kbd">Tab</span> to autocomplete.</div>
+      <!-- Output goes here -->
+    </div>
+
+    <div class="footer">
+      <div class="hint">© <span id="year"></span> Protein Revolutions| All rights reserved.</div>
+      <div class="hint">Path: <span class="path" id="path">~/root/home</span></div>
+    </div>
+
+    <div class="sr-only" aria-live="polite" id="sr"></div>
+  </div>
+
+
+
+<script>
+    function exitApp() {
+     
+      window.location.href = "index.html";
+    }
+    
+(() => {
+  const term = document.getElementById('term');
+  const sr  = document.getElementById('sr');
+  const bannerEl = document.getElementById('banner');
+  const pathEl = document.getElementById('path');
+  const themeBadge = document.getElementById('theme-badge');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // --- State ---
+  const state = {
+    promptPath: '~/root/home',
+    theme: localStorage.getItem('theme') || 'dark',
+    history: JSON.parse(localStorage.getItem('history') || '[]'),
+    hIndex: -1,
+    commands: {},
+    aliases: { ls: 'projects', cls: 'clear' },
+    username: 'Protein',
+    host: 'localhost'
+  };
+
+  // --- Theme ---
+  function setTheme(name){
+    state.theme = name;
+    document.documentElement.setAttribute('data-theme', name === 'light' ? 'light' : 'dark');
+    themeBadge.textContent = `theme: ${name}`;
+    localStorage.setItem('theme', state.theme);
+  }
+  setTheme(state.theme);
+
+  // --- UI helpers ---
+  function el(tag, attrs={}, ...children){
+    const n = document.createElement(tag);
+    Object.entries(attrs).forEach(([k,v])=>{
+      if(k === 'class') n.className = v;
+      else if(k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
+      else if(k === 'html') n.innerHTML = v;
+      else n.setAttribute(k, v);
+    });
+    for(const c of children) n.append(c);
+    return n;
+  }
+
+  function printLine(html, cssClass=''){
+    const line = el('div', {class:`line ${cssClass}`, html});
+    term.append(line);
+    term.scrollTop = term.scrollHeight;
+    return line;
+  }
+
+  function promptRow(initial=''){
+    const row = el('div', {class:'line prompt'});
+    const who = `<span class="path">${state.username}@${state.host}</span>`;
+    const sep = `<span class="dim">:</span>`;
+    const path = `<span class="path">${state.promptPath}</span>`;
+    const sig = `<span class="dim">$</span>`;
+    row.innerHTML = `${who}${sep}${path} ${sig} `;
+    const input = el('input', {class:'input', type:'text', spellcheck:'false', autocomplete:'off', value: initial});
+    const caret = el('span', {class:'caret', 'aria-hidden':'true'});
+    row.append(input, caret);
+    term.append(row);
+    input.focus();
+    term.scrollTop = term.scrollHeight;
+    return input;
+  }
+
+  function typeOut(target, text, speed=12){
+    return new Promise(resolve=>{
+      let i=0;
+      const tick = () => {
+        if(i <= text.length){
+          target.innerHTML = text.slice(0, i);
+          i++;
+          setTimeout(tick, speed);
+        }else resolve();
+      };
+      tick();
+    });
+  }
+  
+  // --- Banner ---
+  const banner = [
+
+        "⠀⠀⠀⢀⣀⣀⠀⠀⠀⠀⠀⠐⣏⠉⣦⠀",
+        "⠀⠀⠀⠘⢦⡈⠑⡄⠀⠀⡔⠒⠦⣍⠉⠀⢏⡉⡄",
+        "⠀⠀⠀⠀⢀⡨⢍⣁⠀⠀⠙⢦⡀⠀⢱⡄⠀⠉⠒⠛",
+        "⡔⠢⡄⠀⠈⢧⡀⠈⠑⣄⠀⠀⠈⠉⠀",
+        "⠑⠢⠛⠀⠀⠀⠉⠒⠲⢾⠦⢤⡀⠀",
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳⢄⣘⡆",
+        "⠀⠀⠀⠀⠀⠀⠀⠀⡎⠉⠒⢦⡀⠀",
+        "⠀⠀⠀⠠⡖⠦⣄⠀⠈⠢⣄⡦⣹⡆⡤⠤⣀⠀",
+        "⠀⠀⠀⠀⠑⠦⢤⠇⠀⠀⠀⠀⠀⠀⠙⠦⣀⣱",
+
+
+    '',
+    '  Welcome to the Protein Revolutions                                   ',
+    '  SecureTech Solutions – Safeguarding Your Digital World               ', 
+    '  At SecureTech, we specialize in cutting-edge                         ',
+    '  cybersecurity, encryption, and threat detection systems.             ',
+    '  Our mission is to protect businesses and individuals from            ',
+    '  evolving cyber threats with AI-driven security and unmatched         ',
+    '  reliability.  Your data. Our priority.                               ',
+    ''
+  ].join('\n');
+  typeOut(bannerEl, banner, 4);
+
+  // --- Commands registry ---
+  function register(name, fn, help, usage){
+    state.commands[name] = { run: fn, help, usage };
+  }
+  function resolveCommand(name){
+    if(state.aliases[name]) name = state.aliases[name];
+    return state.commands[name] ? { name, ...state.commands[name]} : null;
+  }
+
+  // Built-in commands
+  register('help', () => {
+    const rows = Object.keys(state.commands)
+      .sort()
+      .map(cmd => `  ${cmd.padEnd(10)} - ${state.commands[cmd].help}`);
+    return [
+      'Available commands:',
+      ...rows,
+      '',
+      'Tips:',
+      '  - Use ↑/↓ for command history',
+      '  - Press Tab to autocomplete',
+      '  - Try: about, project, services, technology, cases, insights, careers, contact, theme, clear'
+    ].join('\n');
+  }, 'List commands');
+
+  register('about', () => {
+    return [
+      'About:',
+      '  Protein Revolutions Private Limited is a technology company',
+      '  committed to delivering secure and reliable solutions focused on security-first innovation.',
+      '  We provide trusted solutions in home and personal digital security planning,',
+      '  brain–computer interface technologies, smart home systems, and forensic research.',
+      '  With confidentiality at the center, we deliver customized',
+      '  software that empowers businesses and individuals in the digital age.',
+      '',
+      'Tech:',
+      '  • Security solutions',
+      '  • Digital forensic investigation',
+      '  • Brain–computer interface technologies',
+      '  • Smart home systems',
+      '  • Custom software development',
+    ].join('\n');
+  }, 'About this site');
+  
+  register('services', () => {
+  return [
+    'Services:',
+    '  • Design Smart Security Panels',
+    '    We create innovative and user-friendly smart security panels tailored to your needs.',
+    '    Our designs integrate advanced technology with intuitive controls, ensuring safety,',
+    '    reliability, and seamless monitoring for homes and businesses.',
+    '',
+    '  • Smart Home Design',
+    '    We design intelligent living spaces with cutting-edge automation systems.',
+    '    From lighting and climate control to security and entertainment,',
+    '    our solutions make your home more convenient, energy-efficient, and secure.',
+    '',
+    '  • Custom Technological Development',
+    '    We specialize in building tailored technology solutions to meet unique needs.',
+    '    Our team designs and develops innovative systems that enhance efficiency,',
+    '    scalability, and performance.',
+    '',
+    '  • BCI Development & Research',
+    '    We focus on advancing Brain–Computer Interface (BCI) technologies.',
+    '    Our work explores new ways to connect the human brain with digital systems,',
+    '    driving breakthroughs in healthcare, communication, and human–machine interaction.',
+    '',
+    '  • IoT Systems Integration',
+    '    Our IoT solutions connect devices, sensors, and platforms into seamless networks,',
+    '    delivering smarter control and real-time data insights.',
+    '',
+    '  • Cloud Infrastructure & Security',
+    '    We design and secure scalable cloud environments that ensure reliable performance,',
+    '    data protection, and business continuity.',
+    '',
+    '  • Robotics & Automation',
+    '    From industrial automation to service robotics, we create advanced robotic systems',
+    '    that enhance productivity and precision.',
+    '',
+    '  • AI & Machine Learning Solutions',
+    '    We develop AI-driven applications that bring automation, predictive analytics,',
+    '    and intelligent decision-making to businesses and everyday life.',
+  ].join('\n');
+}, 'List of services we provide');
+
+
+ register('product', () => {
+  return [
+    'PRODUCTS:',
+    '',
+    '  - Aula Pro ........... Student Performance Monitoring System',
+    '  Aula Pro is a web-based system that digitizes school operations,',
+    '  offering real-time attendance, exam tracking, and secure parent',
+    '  communication via Telegram. It reduces teacher workload, improves',
+    '  transparency, and strengthens school–family connections for better',
+    '  student outcomes.',
+    '  --------------------------------------------------------------------',
+    '  More details are confidential—contact us for limited information.',
+    '',
+    '  - ForensiTech ........... Advanced Digital Forensics',
+    '  ForensiTech specializes in investigating and analyzing digital data',
+    '  to uncover insights, detect breaches, and ensure accountability.',
+    '  Our expert team uses cutting-edge tools and methods to provide secure,',
+    '  accurate, and actionable results, helping businesses and individuals',
+    '  protect their digital assets and maintain trust in a connected world.',
+    '  --------------------------------------------------------------------',
+    '  More details are confidential—contact us for limited information.',
+    '',
+    '  - Domus One ........... Smart Home Design and Automation',
+    '  We provide smart home design frameworks tailored to your lifestyle.',
+    '  Our team creates customizable solutions for your home and surroundings,',
+    '  ensuring security, comfort, and efficiency. Rather than one-size-fits-all,',
+    '  we adapt every design to your specific needs, giving you a personalized',
+    '  smart living experience.',
+    '  --------------------------------------------------------------------',
+    '  More details are confidential—contact us for limited information.',
+    '',
+    '  - FortiSec ........... Modern Security Solutions',
+    '  FortiSec offers advanced digital security frameworks for homes,',
+    '  businesses, and personal devices. Our customizable solutions focus on',
+    '  privacy, protection, and peace of mind. Every design is tailored to your',
+    '  environment, ensuring safety while integrating seamlessly with smart',
+    '  systems.',
+    '  --------------------------------------------------------------------',
+    '  More details are confidential—contact us for limited information.',
+    '',
+    'Dear valued user,',
+    '  - Discover the future of innovation—get our system today!',
+    '  - Contact us and get your system today for ultimate privacy and security!'
+  ].join('\n');
+}, 'List our products');
+
+register('technology', () => {
+  return [
+    'TECHNOLOGY STACK:',
+    '',
+    '┌──────────────────────────────────────────────────────────┐',
+    '│  What we use and support                                 │',
+    '└──────────────────────────────────────────────────────────┘',
+    '',
+    '  - Linux',
+    '  - Docker',
+    '  - Kubernetes',
+    '  - Go',
+    '  - Rust',
+    '  - Python',
+    '  - GitHub',
+    '  - Terraform',
+    '  - Postgres',
+    '  - Redis',
+    '  - OpenAI',
+    '',
+    'Dear valued user,',
+    '  - This is our trusted technology stack powering all systems.',
+    '  - Reach out to us if you want enterprise-grade support!'
+  ].join('\n');
+}, 'List our technology stack');
+// CASE STUDIES
+register('cases', () => {
+  return [
+    'CASE STUDIES:',
+    '',
+    '  - FinBank — Incident Reduction',
+    '    Integrated detection & playbooks reduced triage time by 72% and',
+    '    prevented a critical outage.',
+    '    Industry: Finance | Outcome: Reduced MTTR',
+    '',
+    '  - CloudOps Inc — Compliance at Scale',
+    '    Automated compliance checks across thousands of containers',
+    '    and infra templates.',
+    '    Industry: Cloud | Outcome: Continuous compliance',
+    '',
+    '  - OpenGov — Transparency',
+    '    Open tooling adoption increased transparency and auditability',
+    '    across services.',
+    '    Industry: Public Sector | Outcome: Improved audits'
+  ].join('\n');
+}, 'List our case studies');
+
+
+// INSIGHTS / BLOG
+register('insights', () => {
+  return [
+    'INSIGHTS:',
+    '',
+    '  - Hardening Containers: A Practical Playbook',
+    '    Step-by-step guide to reduce attack surface and improve runtime protections.',
+    '    Aug 10, 2025 · 8 min read',
+    '',
+    '  - AI for Threat Detection: Limits & Promises',
+    '    Exploring how ML can assist analysts without adding noise.',
+    '    Jul 21, 2025 · 10 min read',
+    '',
+    '  - Supply Chain Attacks: A Framework',
+    '    Framework and mitigations to manage third-party risk.',
+    '    May 12, 2025 · 6 min read'
+  ].join('\n');
+}, 'List our insights and blog posts');
+
+
+// PARTNERS
+register('partners', () => {
+  return [
+    'PARTNERS:',
+    '',
+    '  - ACME',
+    '  - CloudOps',
+    '  - FinBank',
+    '  - SecureHub',
+    '  - OpenGov',
+    '',
+    'We integrate with and are trusted by these partners.'
+  ].join('\n');
+}, 'List our partners');
+
+
+// CAREERS
+register('careers', () => {
+  return [
+    'CAREERS:',
+    '',
+    '  - Senior Security Engineer',
+    '    Ownership across detection pipelines and product security.',
+    '',
+    '  - Research Engineer',
+    '    Work on PoCs, advisories and open-source tooling.',
+    '',
+    '  - Platform Engineer',
+    '    Scale telemetry ingestion and low-latency pipelines.',
+    '',
+    'Remote-first. Competitive comp. Strong benefits.'
+  ].join('\n');
+}, 'List current career opportunities');
+
+
+
+
+  register('open', (args=[]) => {
+    const map = {
+      github: 'https://github.com/',
+      docs: 'https://laravel.com/docs',
+      me: 'https://example.com'
+    };
+    const key = args[0];
+    if(!key) return 'Usage: open <github|docs|me>';
+    const url = map[key] || key; // allow raw URLs
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return `Opening: ${url}`;
+  }, 'Open a link', 'open <name|url>');
+
+  register('echo', (args=[]) => args.join(' '), 'Echo text', 'echo <text>');
+
+  register('date', () => new Date().toString(), 'Show current date');
+
+  register('clear', () => {
+    // Clear output but keep banner
+    term.querySelectorAll('.line:not(.dim)').forEach(n=>n.remove());
+    return null; // suppress post-print
+  }, 'Clear the screen');
+
+    register('exit', () => {
+    exitApp();
+    return ''; 
+  }, 'Exit the terminal');
+
+
+  register('theme', (args=[]) => {
+    const next = args[0] || (state.theme === 'dark' ? 'light' : 'dark');
+    if(!['dark','light'].includes(next)) return 'Usage: theme [dark|light]';
+    setTheme(next);
+    return `Theme switched to ${next}.`;
+  }, 'Toggle or set theme', 'theme [dark|light]');
+
+  register('whoami', () => `${state.username}`, 'Show current user');
+
+  register('cd', (args=[]) => {
+    const next = args[0];
+    if(!next) return `Usage: cd <path>`;
+    if(next === '~') state.promptPath = '~/';
+    else if(next === '-') {/* ignore for demo */}
+    else {
+      const cleaned = next.replace(/\/+/g,'/').replace(/^\.\//,'');
+      if(cleaned.startsWith('/')) state.promptPath = cleaned;
+      else state.promptPath = `${state.promptPath.replace(/\/$/,'')}/${cleaned}`;
+    }
+    pathEl.textContent = state.promptPath;
+    return '';
+  }, 'Change prompt path', 'cd <path>');
+
+  register('contact', () => {
+    return [
+      'Contact:',
+      '  If you have any doubts, email us at business@proteinrevolutions.com',
+      '  and we’ll get in touch with you promptly',
+      
+      '',
+    ].join('\n');
+  }, 'Contact info');
+
+  // Unknown handler
+  function unknown(cmd){
+    return `${cmd}: command not found. Type 'help'.`;
+  }
+
+  // --- History ---
+  function pushHistory(cmd){
+    if(!cmd.trim()) return;
+    state.history.push(cmd);
+    if(state.history.length > 200) state.history.shift();
+    state.hIndex = -1;
+    localStorage.setItem('history', JSON.stringify(state.history));
+  }
+
+  // --- Autocomplete ---
+  function complete(part){
+    const all = Object.keys(state.commands).concat(Object.keys(state.aliases));
+    const matches = all.filter(x => x.startsWith(part));
+    if(matches.length === 1) return matches[0];
+    if(matches.length > 1){
+      printLine(matches.join('  '), 'dim');
+    }
+    return part;
+  }
+
+  // --- Execute ---
+  async function execute(raw){
+    const line = raw.trim();
+    if(!line) return '';
+    pushHistory(line);
+    const [cmd, ...args] = line.split(/\s+/);
+    const entry = resolveCommand(cmd);
+    if(!entry) return unknown(cmd);
+    try{
+      const out = await entry.run(args);
+      return out ?? ''; // null suppresses printing
+    }catch(err){
+      console.error(err);
+      return `\u001b[31mError:\u001b[0m ${err.message || err}`;
+    }
+  }
+
+  // --- Input Loop ---
+  function newPrompt(initial=''){
+    const input = promptRow(initial);
+
+    // Keyboard handling
+    input.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        const value = input.value;
+        // freeze this prompt
+        input.setAttribute('disabled', 'true');
+        input.parentElement.querySelector('.caret')?.remove();
+        // echo command
+        // (already visible in input; do nothing)
+        // execute
+        execute(value).then(output => {
+          if (output === null) { // clear
+            // Already cleared
+          } else if (output !== '') {
+            printLine(output);
+          }
+          newPrompt('');
+        });
+      } else if(e.key === 'ArrowUp'){
+        e.preventDefault();
+        if(state.hIndex === -1) state.hIndex = state.history.length;
+        state.hIndex = Math.max(0, state.hIndex - 1);
+        input.value = state.history[state.hIndex] || '';
+      } else if(e.key === 'ArrowDown'){
+        e.preventDefault();
+        if(state.hIndex === -1) return;
+        state.hIndex = Math.min(state.history.length, state.hIndex + 1);
+        input.value = state.history[state.hIndex] || '';
+        if(state.hIndex === state.history.length) state.hIndex = -1;
+      } else if(e.key === 'Tab'){
+        e.preventDefault();
+        const parts = input.value.split(/\s+/);
+        if(parts.length === 1){
+          input.value = complete(parts[0]);
+        }
+      } else if(e.key === 'c' && e.ctrlKey){
+        // Ctrl+C: cancel -> new prompt
+        e.preventDefault();
+        input.setAttribute('disabled', 'true');
+        input.parentElement.querySelector('.caret')?.remove();
+        printLine('^C','dim');
+        newPrompt('');
+      }
+    });
+
+    // Focus container to keep iOS keyboards friendly
+    term.addEventListener('click', () => input.focus(), { once: true });
+  }
+
+  // Accessibility live region helper
+  function announce(msg){
+    sr.textContent = '';
+    setTimeout(()=> sr.textContent = msg, 10);
+  }
+
+  // Kickoff
+  announce('Terminal ready. Type help to begin.');
+  newPrompt('');
+})();
+</script>
+</body>
+</html>

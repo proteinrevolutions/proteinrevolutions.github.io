@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Protein  revolutions — Secure Systems, Modern Tech</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="description" content="protein provides open-source security tooling, cloud & AI solutions, research, and consulting for secure systems." />
+  <meta name="keywords" content="cybersecurity, cloud security, DevSecOps, AI threat detection, open-source security" />
+  <meta name="author" content="protein Labs" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="protein — Secure Systems, Modern Tech" />
+  <meta property="og:description" content="protein offers open-source security tools, cloud & AI solutions, and consulting for secure systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vantas.ec" />
+  <meta property="og:image" content="https://vantas.ec/og-image.jpg" />
+  <link rel="canonical" href="https://vantas.ec" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=preload" rel="stylesheet" as="style">
+  <style>
+    /* Mobile hero slogan */
+    .mobile-slogan { display: none; }
+    @media (max-width: 600px) {
+      .hero .muted, .hero p, .cta, .hero .card-row { display: none !important; }
+      .hero h1 { display: block !important; font-size: 1.15em; font-weight: 900; margin-bottom: 18px; }
+      .mobile-slogan { display: block; color: var(--muted); font-size: 1.1em; margin-bottom: 18px; }
+    }
+
+    /* Resizable terminal/hero-card */
+    .hero-card.resizable { resize: horizontal; overflow: auto; min-width: 180px; max-width: 100vw; }
+    @media (max-width: 600px) {
+      .hero-card.resizable { width: 100% !important; min-width: 120px; max-width: 100vw; }
+    }
+    :root {
+      --bg: #071026;
+      --panel: #071026;
+      --muted: #9aa6b2;
+      --text: #e6f0f7;
+      --accent: #0ea5ff;
+      --accent-2: #7c3aed;
+      --glass: rgba(255,255,255,0.08);
+      --radius: 16px;
+      --maxw: 1200px;
+      --transition: all 0.3s cubic-bezier(.4,0,.2,1);
+      --shadow: none;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{
+      height:100%;margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Inter',system-ui,Arial,-apple-system,sans-serif;
+      scroll-behavior:smooth;
+      font-size:17px;
+      letter-spacing:0.01em;
+    }
+    a{color:var(--accent);text-decoration:none;transition:color .2s}
+    a:hover,a:focus{color:var(--accent-2)}
+    .container{max-width:var(--maxw);margin:0 auto;padding:32px 18px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+    /* NAV */
+    header{position:sticky;top:18px;z-index:60}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:16px 24px;border-radius:18px;
+      background:var(--panel);
+      box-shadow:none;
+      transition:var(--transition)
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:54px;height:54px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:1.5rem;
+      font-family:JetBrains Mono,monospace;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#041423;
+      box-shadow:none;
+    }
+    nav ul{display:flex;gap:14px;margin:0;padding:0;list-style:none}
+    nav a{padding:10px 14px;border-radius:10px;color:var(--muted);font-weight:700;transition:var(--transition);font-size:1.05em}
+    nav a:hover, nav a:focus{background:var(--glass);color:var(--accent-2)}
+    nav a.active{color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 2px 8px 0 rgba(14,165,255,0.10)}
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      padding:10px 16px;border-radius:10px;
+      color:#041423;font-weight:800;border:none;cursor:pointer;
+      font-size:1em;transition:var(--transition);box-shadow:0 2px 8px 0 rgba(14,165,255,0.10)
+    }
+    .btn:hover, .btn:focus{opacity:0.93;transform:translateY(-2px) scale(1.03)}
+  .btn.ghost{background:transparent;border:2px solid var(--glass);color:var(--muted);box-shadow:none;padding:8px 14px;font-size:0.98em}
+  .btn.ghost:hover{color:var(--accent-2);border-color:var(--accent-2)}
+    .hambtn{display:none;background:transparent;border:2px solid var(--glass);padding:10px;border-radius:12px;cursor:pointer;font-size:1.3em}
+
+    /* Responsive nav */
+    @media(max-width:880px){
+      nav ul{display:none}
+      nav ul.open{display:flex;flex-direction:column;position:absolute;top:78px;right:8px;background:var(--panel);padding:16px 0;border-radius:16px;width:90vw;max-width:320px;box-shadow:var(--shadow);z-index:100;}
+      .hambtn{display:inline-flex}
+      .nav{padding:10px 6vw;}
+    }
+    
+
+    @media (max-width: 600px) {
+      .container { padding: 8px 2vw; }
+      .hero { grid-template-columns: 1fr; gap: 18px; padding: 32px 0 24px 0; }
+      .hero h1 { font-size: 1.4rem; }
+      .hero-card, .card { padding: 12px 8px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .tech { gap: 6px; }
+      .jobs { grid-template-columns: 1fr; gap: 10px; }
+      .partners { gap: 8px; }
+      .toggle { right: 10px; bottom: 10px; padding: 6px 10px; }
+      .hero-right { margin-top: 18px; }
+      .cta { gap: 8px; }
+      .code { font-size: 0.92em; }
+    }
+
+    /* Contact form mobile grid */
+    @media (max-width: 900px) {
+      #contact > div[style] {
+        display: block !important;
+      }
+      #contact form, #contact aside.hero-card {
+        margin-bottom: 18px;
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;grid-template-columns:1fr 440px;gap:36px;align-items:center;padding:60px 0 44px 0;
+      min-height:60vh;position:relative;
+      width:100%;
+      box-sizing:border-box;
+    }
+    .hero::before{
+      content:'';position:absolute;z-index:0;left:0;top:0;width:100%;height:100%;
+      background:radial-gradient(ellipse at 60% 30%,rgba(14,165,255,0.10) 0%,transparent 70%),
+        radial-gradient(ellipse at 20% 80%,rgba(124,58,237,0.10) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero > *{position:relative;z-index:1}
+    .hero h1{font-size:2.7rem;margin:0 0 12px;font-weight:900;line-height:1.15;letter-spacing:-0.01em}
+    .hero p{color:var(--muted);margin:0 0 22px;font-size:1.18em;max-width:600px}
+    .cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.04), transparent);padding:22px 18px;border-radius:16px;box-shadow:none}
+    
+  .code {
+  font-family: JetBrains Mono, monospace;
+  font-size: 1.01em;
+  background: #041826;
+  padding: 14px 10px;
+  border-radius: 10px;
+  overflow: auto;
+  margin: 0 0 8px 0;
+  color: #ffffff; 
+}
+
+    /* SECTIONS */
+    section{padding:44px 0 36px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+    .section-head h2{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-0.01em}
+    .muted{color:var(--muted)!important}
+
+    /* GRID / CARDS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:22px;width:100%;box-sizing:border-box;}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+      padding:22px 18px;border-radius:16px;transition:transform .25s,box-shadow .25s;
+      box-shadow:none;
+      position:relative;overflow:hidden
+    }
+    .card:hover{transform:translateY(-8px) scale(1.03);box-shadow:none}
+    .card h3{margin:0 0 10px;font-size:1.18em;font-weight:800}
+    .card p{margin:0;color:var(--muted);font-size:1.04em}
+
+    /* Technology stack logos */
+    .tech{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .tech .logo-pill{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.04);font-weight:800;color:var(--muted);transition:var(--transition);font-size:1.01em}
+    .tech .logo-pill:hover{transform:scale(1.08);background:var(--accent-2);color:#fff}
+
+    /* CASE STUDIES */
+    .case-meta{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:0.98em;margin-top:10px}
+
+    /* BLOG */
+    .post{display:flex;flex-direction:column;gap:12px}
+
+    /* PARTNERS */
+    .partners{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .partner{min-width:110px;padding:14px 0;border-radius:10px;background:rgba(255,255,255,0.025);text-align:center;color:var(--muted);transition:var(--transition);font-weight:700;font-size:1.01em;box-shadow:none}
+  .partner:hover{transform:scale(1.08);background:var(--accent-2);color:#fff;box-shadow:none}
+
+    /* CAREERS */
+    .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+/* Base select styling */
+
+select, option {
+  background: var(--bg);      
+  color: var(--text);        
+}
+
+select {
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+    /* CONTACT */
+  form{display:grid;gap:14px;width:100%;box-sizing:border-box;}
+    input,textarea,select{padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.07);background:transparent;color:var(--text);transition:var(--transition);font-size:1.04em}
+    input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent-2)}
+
+    /* Footer */
+  footer{padding:28px 0 18px 0;color:var(--muted);margin-top:24px;border-top:1.5px solid rgba(255,255,255,0.04);box-shadow:none}
+
+    /* Animations: reveal */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* dark-mode toggle */
+      .toggle{
+        display:inline-flex;align-items:center;gap:6px;
+        background:rgba(255,255,255,0.04);
+        padding:8px 14px;
+        border-radius:999px;
+        position:fixed;
+        right:32px;
+        bottom:32px;
+        z-index:1000;
+        box-shadow:0 2px 12px 0 rgba(14,165,255,0.10);
+        transition:background .2s,box-shadow .2s;
+      }
+      .toggle:hover {
+        background:var(--glass);
+        box-shadow:0 4px 24px 0 rgba(14,165,255,0.13);
+      }
+
+    /* small screens */
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .hero-right{order:2}
+      .container{padding:18px 4vw}
+    }
+
+    /* Loading animation */
+    .loading{opacity:0;animation:fadeIn 0.7s cubic-bezier(.4,0,.2,1) forwards}
+    @keyframes fadeIn{from{opacity:0} to{opacity:1}}
+
+    /* Light theme */
+    .light{
+      --bg:#f7fafd;
+      --panel:#fff;
+      --muted:#4b5563;
+      --text:#071026;
+      --accent:#2563eb;
+      --accent-2:#7c3aed;
+      --glass:rgba(0,0,0,0.02);
+      --shadow:0 2px 12px 0 rgba(124,58,237,0.04);
+    }
+    .light .nav {
+      background:var(--panel);
+      border:1.5px solid #e5e7eb;
+      box-shadow:var(--shadow);
+    }
+    .light .btn {
+      background:linear-gradient(90deg,#e0e7ff 0%,var(--accent-2) 100%);
+      color:var(--text);
+      border:1.5px solid #e0e7ff;
+    }
+    .light .btn.ghost {
+      border:2px solid #e0e7ff;
+      color:var(--accent);
+      background:transparent;
+    }
+    .light .btn.ghost:hover {
+      color:var(--accent-2);
+      border-color:var(--accent-2);
+      background:rgba(124,58,237,0.07);
+    }
+    .light .card, .light .hero-card {
+      background:linear-gradient(180deg,rgba(0,0,0,0.01),transparent);
+      border:1.5px solid #e5e7eb;
+      box-shadow:0 2px 12px 0 rgba(124,58,237,0.04);
+    }
+    .light .logo {
+      background:linear-gradient(135deg,#e0e7ff 0%,var(--accent-2) 100%);
+      color:var(--text);
+      border:1.5px solid #e5e7eb;
+    }
+    .light input, .light textarea, .light select {
+      background:#f7fafd;
+      color:var(--text);
+      border:1.5px solid #e5e7eb;
+      box-shadow:none;
+      transition:box-shadow .2s,border-color .2s;
+    }
+    .light input:focus, .light textarea:focus, .light select:focus {
+      border-color:var(--accent-2);
+      box-shadow:0 0 0 2px rgba(124,58,237,0.10);
+    }
+    .light form {
+      background:linear-gradient(180deg,rgba(124,58,237,0.03) 0%,transparent 100%);
+      border-radius:16px;
+      border:1.5px solid #e5e7eb;
+      box-shadow:0 2px 12px 0 rgba(124,58,237,0.04);
+      padding:24px 18px;
+    }
+    .light .section-head h2 {
+      color:var(--accent-2);
+      letter-spacing:-0.01em;
+    }
+    .light .muted {
+      color:#64748b!important;
+    }
+    .light .partner {
+      background:rgba(124,58,237,0.04);
+      color:var(--accent-2);
+      border:1.5px solid #e5e7eb;
+    }
+    .light .partner:hover {
+      background:var(--accent-2);
+      color:#fff;
+    }
+    .light footer {
+      background:#f7fafd;
+      border-top:1.5px solid #e5e7eb;
+      color:#64748b;
+      color: #000000; /* Black text */
+
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to main content</a>
+  <div class="container loading">
+    <header>
+      <div class="nav" role="navigation" aria-label="Main navigation">
+        <div class="brand">
+           <img id="logoImg" src="logo.png" alt="Logo" style="height:50px; width:auto; border-radius:6px;" />
+        </div>
+
+        <nav>
+          <ul role="menubar">
+            <li role="none"><a role="menuitem" href="#home" class="nav-link" aria-current="page">Home</a></li>
+            <li role="none"><a role="menuitem" href="#services" class="nav-link">Services</a></li>
+            <li role="none"><a role="menuitem" href="#products" class="nav-link">Products</a></li>
+            <li role="none"><a role="menuitem" href="#tech" class="nav-link">Technology</a></li>
+            <li role="none"><a role="menuitem" href="#cases" class="nav-link">Case</a></li>
+            <li role="none"><a role="menuitem" href="#insights" class="nav-link">Insights</a></li>
+            <li role="none"><a role="menuitem" href="#careers" class="nav-link">Careers</a></li>
+            <li role="none"><a role="menuitem" href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="actions">
+          <button class="hambtn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        </div>
+          <div class="toggle" title="Toggle theme" role="switch" aria-label="Toggle dark/light theme" aria-checked="false">
+            <button id="themeBtn" class="btn ghost">Change to Light</button>
+          </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section id="home" class="hero">
+
+        <div>
+          <div class="muted">Open-source • Enterprise • Audited</div>
+          <h1><span class="desktop-headline">Secure systems & modern tech for teams that move fast</span><span class="mobile-headline" style="display:none;">Secure systems & modern tech</span></h1>
+    
+          <p>We build tools, research, and managed services — from container hardening to AI-augmented detection — so you can ship with confidence.</p>
+          <div class="cta">
+            <a class="btn" href="#services" aria-label="Explore our services">Explore Services</a>
+            <a class="btn ghost" href="#insights" aria-label="Read our latest insights">Latest Insights</a>
+          </div>
+          <div class="card-row" style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="card" style="display:inline-flex;align-items:center;gap:12px;padding:10px 14px">
+              <strong>Latest release</strong>
+              <div class="muted">v2.0</div>
+            </div>
+            <div class="card" style="display:inline-flex;align-items:center;gap:12px;padding:10px 14px">
+              <strong>Trusted by</strong>
+              <div class="muted">professionals · industries · researchers</div>
+            </div>
+          </div>
+          <div class="mobile-slogan">Secure systems for modern teams</div>
+        </div>
+
+  <aside class="hero-right hero-card resizable">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div class="muted">Live checks: 7</div>
+            <div class="muted">Latency: 12ms</div>
+          </div>
+          <pre class="code" aria-label="Installation and scan code example"> Welcome to Protein revolutions!
+
+We are delighted to have you with us and 
+look forward to building a successful 
+relationship together.
+
+# Quick scan
+vsec scan --target https://proteinrevolutions.com</pre>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <a class="btn" href="index_terminal.html" aria-label="CLI Version">CLI Version</a>
+            <a class="btn ghost" href="certificate.pdf" target="_blank" aria-label="View documentation">Docs</a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services">
+        <div class="section-head">
+          <h2>Services</h2>
+          <div class="muted">Enterprise & managed services tailored to your needs</div>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <article class="card reveal">
+            <h3>Design Smart Security Panels</h3>
+            <p class="muted">We create innovative and user-friendly smart security panels tailored to your needs. Our designs integrate advanced technology with intuitive controls, ensuring safety, reliability, and seamless monitoring for homes and businesses.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Smart Home Design</h3>
+            <p class="muted">We design intelligent living spaces with cutting-edge automation systems. From lighting and climate control to security and entertainment, our solutions make your home more convenient, energy-efficient, and secure.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Custom Technological Development</h3>
+            <p class="muted">We specialize in building tailored technology solutions to meet unique business and personal needs. Our team designs and develops innovative systems that enhance efficiency, scalability, and performance.</p>
+          </article>
+          <article class="card reveal">
+            <h3>BCI Development & Research</h3>
+            <p class="muted">We focus on advancing Brain–Computer Interface (BCI) technologies through innovation and research. Our work explores new ways to connect the human brain with digital systems, driving breakthroughs in healthcare, communication, and human–machine interaction.</p>
+          </article>
+          <article class="card reveal">
+            <h3>IoT Systems Integration</h3>
+            <p class="muted">Our IoT solutions connect devices, sensors, and platforms into seamless networks, delivering smarter control and real-time data insights.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Cloud Infrastructure & Security</h3>
+            <p class="muted">We design and secure scalable cloud environments that ensure reliable performance, data protection, and business continuity.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Robotics & Automation</h3>
+            <p class="muted">From industrial automation to service robotics, we create advanced robotic systems that enhance productivity and precision.</p>
+          </article>
+          <article class="card reveal">
+            <h3>AI & Machine Learning Solutions</h3>
+            <p class="muted">We develop AI-driven applications that bring automation, predictive analytics, and intelligent decision-making to businesses and everyday life.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+    
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-head">
+    <h2>Products</h2>
+    <div class="muted">Digital solutions, smart homes, and security innovations</div>
+  </div>
+  <div class="grid">
+    <!-- Aula Pro -->
+    <div class="card reveal">
+      <h3>Aula Pro <span class="muted">— Student Performance Monitoring System</span></h3>
+      <p class="muted">
+        Aula Pro is a web-based system that digitizes school operations, offering real-time attendance, exam tracking, 
+        and secure parent communication via Telegram. It reduces teacher workload, improves transparency, 
+        and strengthens school–family connections for better student outcomes.<br>
+        <strong>More details are confidential—contact us for limited information.</strong>
+      </p>
+    </div>
+
+    <!-- ForensiTech -->
+    <div class="card reveal">
+      <h3>ForensiTech <span class="muted">— Advanced Digital Forensics</span></h3>
+      <p class="muted">
+        ForensiTech specializes in investigating and analyzing digital data to uncover insights, detect breaches, 
+        and ensure accountability. Our expert team uses cutting-edge tools and methods to provide secure, 
+        accurate, and actionable results, helping businesses and individuals protect their digital assets 
+        and maintain trust in a connected world.<br>
+        <strong>More details are confidential—contact us for limited information.</strong>
+      </p>
+    </div>
+
+    <!-- Domus One -->
+    <div class="card reveal">
+      <h3>Domus One <span class="muted">— Smart Home Design and Automation</span></h3>
+      <p class="muted">
+        We provide smart home design frameworks tailored to your lifestyle. Our team creates customizable solutions 
+        for your home and surroundings, ensuring security, comfort, and efficiency. Rather than one-size-fits-all packages, 
+        we adapt every design to your specific needs, giving you a personalized smart living experience.<br>
+        <strong>More details are confidential—contact us for limited information.</strong>
+      </p>
+    </div>
+
+    <!-- FortiSec -->
+    <div class="card reveal">
+      <h3>FortiSec <span class="muted">— Modern Security Solutions</span></h3>
+      <p class="muted">
+        FortiSec offers advanced digital security frameworks for homes, businesses, and personal devices. Our customizable solutions 
+        focus on privacy, protection, and peace of mind. Every design is tailored to your environment, ensuring safety while 
+        integrating seamlessly with smart systems.<br>
+        <strong>More details are confidential—contact us for limited information.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+      <!-- TECHNOLOGY -->
+      <section id="tech">
+        <div class="section-head">
+          <h2>Technology Stack</h2>
+          <div class="muted">What we use and support</div>
+        </div>
+        <div class="tech" style="margin-top:12px">
+          <div class="logo-pill">Go - Jenkins</div>
+          <div class="logo-pill">rust- OWASP</div>
+          <div class="logo-pill">postgres- OCI Cloud Guard</div>
+          <div class="logo-pill">Redis- OMC</div>
+          <div class="logo-pill">OpenaAi- Oracle</div>
+          </div>
+      </section>
+
+      <!-- CASE STUDIES -->
+      <section id="cases">
+        <div class="section-head">
+          <h2>Case Studies</h2>
+          <div class="muted">Real results from real customers</div>
+        </div>
+        <div class="grid">
+          <article class="card reveal">
+            <h3>FinBank — Incident Reduction</h3>
+            <p class="muted">Integrated detection & playbooks reduced triage time by 72% and prevented a critical outage.</p>
+            <div class="case-meta"><span class="muted">Industry: Finance</span><span class="muted">•</span><span class="muted">Outcome: Reduced MTTR</span></div>
+          </article>
+
+          <article class="card reveal">
+            <h3>CloudOps Inc — Compliance at Scale</h3>
+            <p class="muted">Automated compliance checks across thousands of containers and infra templates.</p>
+            <div class="case-meta"><span class="muted">Industry: Cloud</span><span class="muted">•</span><span class="muted">Outcome: Continuous compliance</span></div>
+          </article>
+
+          <article class="card reveal">
+            <h3>OpenGov — Transparency</h3>
+            <p class="muted">Open tooling adoption increased transparency and auditability across services.</p>
+            <div class="case-meta"><span class="muted">Industry: Public Sector</span><span class="muted">•</span><span class="muted">Outcome: Improved audits</span></div>
+          </article>
+        </div>
+      </section>
+      <!-- HIRE US -->
+<section id="hire-us">
+   <div class="section-head">
+          <h2>Hire us</h2>
+          <div class="muted">Leading digital innovation & security consulting. Tailored solutions for <br>
+                              thriving businesses. Hire us in revolutionizing THE FUTURE.</div>
+        </div>
+  <div class="application-form reveal" style="margin-top: 24px;">
+    <form action="/hire" method="POST" style="display: grid; gap: 16px;">
+      <!-- Personal Information -->
+      <div class="form-row">
+        <div>
+          <label for="name" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Full Name</label>
+          <input type="text" id="name" name="name" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+        <div>
+          <label for="email" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Email Address</label>
+          <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="phone" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+        <div>
+          <label for="service" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Service Type</label>
+          <select id="service" name="service" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+            <option value="">Select service</option>
+            <option value="web-design">Web Design</option>
+            <option value="branding">Branding</option>
+            <option value="seo">SEO Optimization</option>
+            <option value="consulting">Consulting</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="date" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Preferred Date</label>
+          <input type="date" id="date" name="date" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+        <div>
+          <label for="budget" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Budget Range</label>
+          <input type="text" id="budget" name="budget"  style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+      </div>
+
+      <div>
+        <label for="message" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Message / Project Details</label>
+        <textarea id="message" name="message" rows="4" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);"></textarea>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .required::after {
+    content: " *";
+    color: #ff6b6b;
+  }
+
+  .application-form {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.3);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.light input:focus,
+.light select:focus,
+.light textarea:focus {
+  background-color: #fdfcff;
+}
+
+  .light .application-form {
+    background: linear-gradient(180deg, rgba(0,0,0,0.01), transparent);
+    border: 1.5px solid #e5e7eb;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .light input,
+.light select,
+.light textarea {
+  background-color: #f9f9f9 !important;
+  color: #111 !important;
+  border: 1.5px solid #ccc !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #888;
+}
+</style>
+
+      <!-- INSIGHTS / BLOG -->
+      <section id="insights">
+        <div class="section-head">
+          <h2>Insights</h2>
+          <div class="muted">Research, writeups, and company news</div>
+        </div>
+        <div class="grid">
+          <article class="card reveal post">
+            <h3>Hardening Containers: A Practical Playbook</h3>
+            <p class="muted">Step-by-step guide to reduce attack surface and improve runtime protections.</p>
+            <div class="muted">Aug 10, 2025 · 8 min read</div>
+          </article>
+          <article class="card reveal post">
+            <h3>AI for Threat Detection: Limits & Promises</h3>
+            <p class="muted">We explore how ML can assist analysts without adding noise.</p>
+            <div class="muted">Jul 21, 2025 · 10 min read</div>
+          </article>
+          <article class="card reveal post">
+            <h3>Supply Chain Attacks: A Framework</h3>
+            <p class="muted">Framework and mitigations to manage third-party risk.</p>
+            <div class="muted">May 12, 2025 · 6 min read</div>
+          </article>
+        </div>
+      </section>
+<!-- PARTNERS -->
+<section id="partners">
+  <div class="section-head">
+    <h2>Partners</h2>
+    <div class="muted">We integrate with and are trusted by</div>
+  </div>
+  <div class="partners" style="margin-top:12px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+   
+ <!-- Logos added here -->
+    <div class="partner">
+      <img src="logo1.jpeg" alt="Logo 1" style="height: 30px;">
+    </div>
+    <div class="partner">
+      <img src="logo2.jpeg" alt="Logo 2" style="height: 30px;">
+    </div>
+  </div>
+</section>
+<!-- CAREERS -->
+<section id="careers">
+  <div class="section-head">
+    <h2>Careers</h2>
+    <div class="muted">Remote-first. Competitive comp. Strong benefits.</div>
+  </div>
+  <div class="jobs" style="margin-top:12px">
+    <div class="card reveal">
+      <strong>Senior Security Engineer</strong>
+      <p class="muted">Ownership across detection pipelines and product security.</p>
+      <div style="margin-top:8px">
+        <a class="btn ghost" href="#home" aria-label="Apply for Senior Security Engineer">Apply</a>
+      </div>
+    </div>
+    <div class="card reveal">
+      <strong>Research Engineer</strong>
+      <p class="muted">Work on PoCs, advisories and open-source tooling.</p>
+      <div style="margin-top:8px">
+        <a class="btn ghost" href="#home" aria-label="Apply for Research Engineer">Apply</a>
+      </div>
+    </div>
+    <div class="card reveal">
+      <strong>Platform Engineer</strong>
+      <p class="muted">Scale telemetry ingestion and low-latency pipelines.</p>
+      <div style="margin-top:8px">
+        <a class="btn ghost" href="#home" aria-label="Apply for Platform Engineer">Apply</a>
+      </div>
+    </div>
+  </div>
+  
+</section>
+ <!-- CAREERS -->
+<section id="careers">
+  <div class="application-form reveal" style="margin-top: 24px;">
+    <form action="/apply" method="POST" style="display: grid; gap: 16px;">
+      <!-- Personal Information -->
+      <div class="form-row">
+        <div>
+          <label for="name" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Full Name</label>
+          <input type="text" id="name" name="name" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+        <div>
+          <label for="email" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Email Address</label>
+          <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="phone" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+        <div>
+          <label for="position" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Position Applied For</label>
+          <select id="position" name="position" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+            <option value="">Select position</option>
+            <option value="security-engineer">Senior Security Engineer</option>
+            <option value="research-engineer">Research Engineer</option>
+            <option value="platform-engineer">Platform Engineer</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="location" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Current Location / Address</label>
+        <input type="text" id="location" name="location" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+      </div>
+
+      <!-- Professional Information -->
+      <div class="form-row">
+        <div>
+          <label for="experience" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Work Experience (Years)</label>
+          <select id="experience" name="experience" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+            <option value="">Select experience</option>
+            <option value="0-2">0-2 years</option>
+            <option value="2-5">2-5 years</option>
+            <option value="5-8">5-8 years</option>
+          </select>
+        </div>
+        <div>
+          <label for="education" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Education Level</label>
+          <select id="education" name="education" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+            <option value="">Select education</option>
+            <option value="hnd">HND</option>
+            <option value="bachelor">Bachelor's Degree</option>
+            <option value="master">Master's Degree</option>
+            <option value="phd">PhD</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="skills" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">Skills Summary</label>
+        <textarea id="skills" name="skills" rows="3" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);"></textarea>
+      </div>
+
+      <!-- Optional Fields -->
+      <div class="form-row">
+        <div>
+          <label for="linkedin" style="display: block; margin-bottom: 8px; font-weight: 600;">LinkedIn Profile (optional)</label>
+          <input type="url" id="linkedin" name="linkedin" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+        <div>
+          <label for="portfolio" style="display: block; margin-bottom: 8px; font-weight: 600;">Portfolio/Website (optional)</label>
+          <input type="url" id="portfolio" name="portfolio" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        </div>
+      </div>
+
+      <div>
+        <label for="resume" class="required" style="display: block; margin-bottom: 8px; font-weight: 600;">CV/Resume Link</label>
+        <input type="url" id="resume" name="resume" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.07); background: transparent; color: var(--text);">
+        <small class="muted">Google Drive, Dropbox, or other cloud storage link</small>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .required::after {
+    content: " *";
+    color: #ff6b6b;
+  }
+
+  .application-form {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .light .application-form {
+    background: linear-gradient(180deg, rgba(0,0,0,0.01), transparent);
+    border: 1.5px solid #e5e7eb;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .light input,
+.light select,
+.light textarea {
+  background-color: #f9f9f9 !important;
+  color: #111 !important;
+  border: 1.5px solid #ccc !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #888;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.3);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.light input:focus,
+.light select:focus,
+.light textarea:focus {
+  background-color: #fdfcff;
+}
+</style>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-head">
+          <h2>Contact & Get a Demo</h2>
+          <div class="muted">Tell us about your environment — we'll propose a plan.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:14px;margin-top:16px">
+          <form action="/contact" method="POST" aria-label="Contact form">
+  <input name="name" placeholder="Your name" required aria-label="Your name" />
+  <input name="email" placeholder="you@company.com" required type="email" aria-label="Your email" />
+  <select name="topic" required aria-label="Select topic">
+    <option value="">Select topic</option>
+    <option>Security review</option>
+    <option>Managed services</option>
+    <option>Open source partnership</option>
+  </select>
+  <textarea name="message" rows="5" placeholder="Tell us about your project" required aria-label="Project details"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button class="btn" type="submit" aria-label="Send message">Send</button>
+    <button class="btn ghost" type="button" onclick="alert('Calendly/demo booking placeholder')" aria-label="Book a demo">Book demo</button>
+  </div>
+</form>
+          <aside class="hero-card">
+            <strong>Offices</strong>
+            <p class="muted">Remote • HQ — Colombo, Sri Lanka<br/>Support — Americas & EMEA</p>
+            <div style="margin-top:12px"><a href="#" class="btn ghost" aria-label="Download press kit">Press kit</a></div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>© <span id="year"></span>2025 Protein Revolutions| All rights reserved.</div>
+          </div>
+      </footer>
+    </main>
+  </div>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme persistence
+  const themeBtn = document.getElementById('themeBtn');
+  const logoImg = document.getElementById('logoImg'); // Added logo element
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+
+  function updateThemeVariables(theme) {
+    if (theme === 'light') {
+      document.documentElement.style.setProperty('--bg', '#f6f9fb');
+      document.documentElement.style.setProperty('--panel', '#ffffff');
+      document.documentElement.style.setProperty('--muted', '#4b5563');
+      document.documentElement.style.setProperty('--text', '#071026');
+    } else {
+      document.documentElement.style.setProperty('--bg', '#071026');
+      document.documentElement.style.setProperty('--panel', '#0b1118');
+      document.documentElement.style.setProperty('--muted', '#9aa6b2');
+      document.documentElement.style.setProperty('--text', '#e6f0f7');
+    }
+  }
+
+  function updateLogo(theme) {
+    if (theme === 'light') {
+      logoImg.src = 'logo_black.png';
+    } else {
+      logoImg.src = 'logo.png';
+    }
+  }
+
+  // Apply saved theme on load
+  if (savedTheme === 'light') {
+    document.documentElement.classList.add('light');
+    themeBtn.textContent = 'Change to Dark';
+    updateThemeVariables('light');
+  } else {
+    themeBtn.textContent = 'Change to Light';
+    updateThemeVariables('dark');
+  }
+  updateLogo(savedTheme); // Update logo on load
+
+  // Theme toggle
+  themeBtn.addEventListener('click', () => {
+    const isLight = document.documentElement.classList.toggle('light');
+    const newTheme = isLight ? 'light' : 'dark';
+    localStorage.setItem('theme', newTheme);
+    themeBtn.textContent = isLight ? 'Change to Dark' : 'Change to Light';
+    updateThemeVariables(newTheme);
+    updateLogo(newTheme); // Update logo on toggle
+  });
+
+  // Smooth scroll for nav
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.querySelector('nav ul');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navList.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    menuBtn.textContent = isOpen ? '✕' : '☰';
+  });
+
+  // Close mobile nav on outside click
+  document.addEventListener('click', e => {
+    if (navList.classList.contains('open') && !navList.contains(e.target) && !menuBtn.contains(e.target)) {
+      navList.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }
+  });
+
+  // Scroll spy
+  const sections = document.querySelectorAll('main section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+          link.setAttribute('aria-current', link.getAttribute('href') === `#${entry.target.id}` ? 'page' : 'false');
+        });
+      }
+    });
+  }, { threshold: 0.45 });
+  sections.forEach(s => obs.observe(s));
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const rObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        rObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => rObs.observe(r));
+
+  // Keyboard navigation for accessibility
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navList.classList.contains('open')) {
+      navList.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }
+  });
+  
+  
+  // Target forms by action URL
+  document.querySelectorAll("form").forEach(function(form) {
+    const action = form.getAttribute("action");
+    if (["/apply", "/hire", "/contact"].includes(action)) {
+      form.addEventListener("submit", function () {
+        setTimeout(() => {
+          form.reset(); // clears all fields
+        }, 100); // slight delay to allow submission
+      });
+    }
+  });
+
+
+</script>
+
+</body>
+</html>
